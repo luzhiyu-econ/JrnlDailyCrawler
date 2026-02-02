@@ -71,6 +71,7 @@ class OpenAlexCrawler:
         source_filter = "|".join(source_ids)
         cursor = "*"
         results: List[dict] = []
+        page_count = 0
 
         while True:
             params = {
@@ -82,16 +83,24 @@ class OpenAlexCrawler:
                 "per_page": self.per_page,
                 "sort": "publication_date:desc",
                 "mailto": self.email,
-                "cursor": cursor,
             }
+            
+            # Add cursor only if not first request
+            if cursor != "*":
+                params["cursor"] = cursor
 
             data = self.make_request(base_url, params)
             if not data:
+                logger.warning(f"No data returned from API")
                 break
 
             batch = data.get("results", [])
             if not batch:
+                logger.info(f"No more results after {page_count} pages")
                 break
+
+            page_count += 1
+            logger.info(f"Page {page_count}: Got {len(batch)} papers, total so far: {len(results) + len(batch)}")
 
             for work in batch:
                 primary_loc = work.get("primary_location") or {}
@@ -116,9 +125,20 @@ class OpenAlexCrawler:
                     "Authors": "; ".join(authors),
                 })
 
-            cursor = data.get("meta", {}).get("next_cursor")
-            if not cursor:
+            # Get next cursor
+            meta = data.get("meta", {})
+            next_cursor = meta.get("next_cursor")
+            
+            if not next_cursor:
+                logger.info(f"No more pages. Total papers: {len(results)}")
                 break
+            
+            cursor = next_cursor
+            
+            # Add delay between pages
+            if self.page_delay > 0:
+                import time
+                time.sleep(self.page_delay)
 
         return results
 
