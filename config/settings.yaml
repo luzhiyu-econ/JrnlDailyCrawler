@@ -1,0 +1,21 @@
+crawler:
+  openalex_email: "your_email@example.com"
+  batch_size: 25
+  per_page: 200
+  delay: 1.0
+  page_delay: 0.5
+  days_back: 3
+
+translation:
+  enabled: true
+  api_provider: "deepseek"  # deepseek | openai
+  model: "deepseek-chat"
+  batch_size: 4
+  max_concurrent: 8
+  temperature: 0.3
+  max_tokens: 1500
+  timeout: 60
+
+output:
+  dir: "data/output"
+  format: "xlsx"  # xlsx | csv | json

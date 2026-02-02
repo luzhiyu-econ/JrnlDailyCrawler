@@ -1,0 +1,34 @@
+[
+  {
+    "title": "The Accounting Review",
+    "abs_rank": "5",
+    "cufe_rank": "AAA",
+    "uibe_rank": "A",
+    "openalex_id": "S160506855",
+    "topics": "Accounting, Finance, Strategy and Management"
+  },
+  {
+    "title": "Journal of Accounting Research",
+    "abs_rank": "5",
+    "cufe_rank": "AAA",
+    "uibe_rank": "A",
+    "openalex_id": "S111116695",
+    "topics": "Accounting, Finance, Strategy and Management, Management Information Systems"
+  },
+  {
+    "title": "Journal of Accounting and Economics",
+    "abs_rank": "5",
+    "cufe_rank": "AAA",
+    "uibe_rank": "A",
+    "openalex_id": "S62142384",
+    "topics": "Accounting, Finance, Strategy and Management"
+  },
+  {
+    "title": "Accounting Organizations and Society",
+    "abs_rank": "5",
+    "cufe_rank": "AA",
+    "uibe_rank": "B",
+    "openalex_id": "S198892436",
+    "topics": "Management Information Systems, Accounting, Organizational Behavior and Human Resource Management, Safety Research"
+  }
+]

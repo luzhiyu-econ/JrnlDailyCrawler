@@ -1,0 +1,30 @@
+[project]
+name = "jrnldaily-crawler"
+version = "0.1.0"
+description = "OpenAlex crawler + translation (open source edition)"
+readme = "README.md"
+requires-python = ">=3.8,<4.0"
+license = {text = "MIT"}
+authors = [
+  {name = "Mark", email = "zhiyu.lu.econ@icloud.com"}
+]
+
+dependencies = [
+  "requests>=2.31.0",
+  "pandas>=2.0.0",
+  "openpyxl>=3.1.0",
+  "pyyaml>=6.0",
+  "tqdm>=4.65.0",
+  "openai>=1.0.0"
+]
+
+[project.scripts]
+jrnldaily-crawler = "jrnldaily_crawler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["jrnldaily_crawler*"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
